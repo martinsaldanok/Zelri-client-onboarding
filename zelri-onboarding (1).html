@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Zelri – Your Personal Brand Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0d0b;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --sand: #d6c9b0;
+    --terracotta: #c4714a;
+    --sage: #7a8c72;
+    --charcoal: #2a2824;
+    --mid-grey: #7a7672;
+    --light-grey: #e8e3db;
+    --accent: #c4714a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; color: var(--mid-grey);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 60px;
+  }
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: ''; display: block; width: 32px; height: 1px;
+    background: var(--terracotta);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--terracotta);
+  }
+  .hero-sub {
+    font-size: 16px; color: var(--mid-grey);
+    max-width: 420px; margin-bottom: 48px; line-height: 1.8;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--black); color: var(--cream);
+    padding: 16px 36px; text-decoration: none;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s;
+    border: 1px solid var(--black);
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--terracotta); border-color: var(--terracotta);
+    transform: translateY(-2px);
+  }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    background: var(--black);
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(196,113,74,0.06) 60px, rgba(196,113,74,0.06) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(196,113,74,0.06) 60px, rgba(196,113,74,0.06) 61px);
+  }
+  .hero-quote {
+    position: relative; padding: 60px;
+    z-index: 2;
+  }
+  .hero-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; font-style: italic;
+    color: var(--cream); line-height: 1.5; margin-bottom: 24px;
+  }
+  .hero-quote cite {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--terracotta); font-style: normal;
+  }
+  .hero-deco {
+    position: absolute; top: 60px; right: 60px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(196,113,74,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-deco::after {
+    content: ''; display: block;
+    width: 80px; height: 80px;
+    border: 1px solid rgba(196,113,74,0.5);
+    border-radius: 50%;
+  }
+
+  /* ── WHAT IS ── */
+  .science-section {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    border-top: 1px solid var(--light-grey);
+  }
+  .section-tag {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta); padding-top: 8px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .section-tag::before {
+    content: '01'; font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300; color: var(--light-grey);
+    line-height: 0.8; display: block; margin-top: -8px;
+  }
+  .science-content {}
+  .science-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 300;
+    color: var(--black); line-height: 1.15; margin-bottom: 32px;
+  }
+  .science-headline em { font-style: italic; color: var(--terracotta); }
+  .science-body { font-size: 16px; color: var(--mid-grey); line-height: 1.9; margin-bottom: 24px; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--light-grey);
+    margin-top: 56px; border: 1px solid var(--light-grey);
+  }
+  .stat-block {
+    background: var(--warm-white); padding: 40px 32px;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300; color: var(--black);
+    line-height: 1; display: block; margin-bottom: 8px;
+  }
+  .stat-number em { color: var(--terracotta); font-style: normal; }
+  .stat-label { font-size: 13px; color: var(--mid-grey); letter-spacing: 0.04em; }
+
+  /* ── JOURNEY / STEPS ── */
+  .steps-section {
+    background: var(--black);
+    padding: 120px 60px;
+  }
+  .steps-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 80px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 48px;
+  }
+  .steps-tag {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .steps-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+    color: var(--cream); line-height: 1.1; max-width: 520px;
+  }
+  .steps-title em { font-style: italic; color: var(--terracotta); }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .step-card:hover { background: rgba(196,113,74,0.08); border-color: rgba(196,113,74,0.2); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--terracotta);
+    letter-spacing: 0.1em; margin-bottom: 32px;
+    display: block;
+  }
+  .step-icon {
+    width: 40px; height: 40px; margin-bottom: 24px;
+    opacity: 0.7;
+  }
+  .step-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--cream);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .step-desc { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.8; }
+  .step-duration {
+    margin-top: 28px; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terracotta);
+    padding-top: 20px; border-top: 1px solid rgba(196,113,74,0.2);
+  }
+
+  /* ── WHAT TO BRING ── */
+  .bring-section {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start;
+  }
+  .bring-left {}
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; font-weight: 300; color: var(--light-grey);
+    line-height: 1; margin-bottom: -20px;
+  }
+  .bring-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px); font-weight: 300;
+    color: var(--black); line-height: 1.1; margin-bottom: 24px;
+  }
+  .bring-headline em { font-style: italic; color: var(--terracotta); }
+  .bring-intro { font-size: 15px; color: var(--mid-grey); line-height: 1.9; }
+
+  .bring-right {}
+  .bring-category { margin-bottom: 40px; }
+  .bring-cat-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--light-grey);
+    display: flex; justify-content: space-between;
+  }
+  .bring-items { list-style: none; }
+  .bring-items li {
+    font-size: 14px; color: var(--charcoal); padding: 10px 0;
+    border-bottom: 1px solid var(--light-grey);
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: color 0.2s;
+  }
+  .bring-items li:hover { color: var(--terracotta); }
+  .bring-items li::before {
+    content: '→'; color: var(--terracotta); flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ── SUCCESS / OUTCOMES ── */
+  .outcomes-section {
+    background: var(--cream);
+    padding: 120px 60px;
+    border-top: 1px solid var(--sand);
+  }
+  .outcomes-intro {
+    text-align: center; max-width: 640px; margin: 0 auto 80px;
+  }
+  .outcomes-tag {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 24px; display: block;
+  }
+  .outcomes-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 64px); font-weight: 300;
+    color: var(--black); line-height: 1.1; margin-bottom: 20px;
+  }
+  .outcomes-headline em { font-style: italic; color: var(--terracotta); }
+  .outcomes-sub { font-size: 15px; color: var(--mid-grey); line-height: 1.8; }
+
+  .outcomes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-bottom: 60px;
+  }
+  .outcome-card {
+    background: var(--warm-white);
+    border: 1px solid var(--sand); padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .outcome-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.08);
+  }
+  .outcome-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--terracotta);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .outcome-card:hover::before { transform: scaleX(1); }
+  .outcome-icon {
+    font-size: 32px; margin-bottom: 20px; display: block;
+  }
+  .outcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; color: var(--black);
+    margin-bottom: 14px; line-height: 1.2;
+  }
+  .outcome-desc { font-size: 13px; color: var(--mid-grey); line-height: 1.8; }
+
+  /* ── METRICS ── */
+  .metrics-section {
+    padding: 0 60px 120px;
+    background: var(--cream);
+  }
+  .metrics-bar {
+    background: var(--black); padding: 56px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+  }
+  .metric-item {
+    padding: 0 40px; border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .metric-item:first-child { padding-left: 0; }
+  .metric-item:last-child { border-right: none; }
+  .metric-kpi {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 12px; display: block;
+  }
+  .metric-what {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; color: var(--cream);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .metric-how { font-size: 12px; color: rgba(245,240,232,0.4); line-height: 1.7; }
+
+  /* ── TIMELINE ── */
+  .timeline-section {
+    padding: 120px 60px;
+    border-top: 1px solid var(--light-grey);
+  }
+  .timeline-header { margin-bottom: 64px; }
+  .tl-tag {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 16px; display: block;
+  }
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 300;
+    color: var(--black); line-height: 1.1;
+  }
+  .tl-title em { font-style: italic; color: var(--terracotta); }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--light-grey);
+  }
+  .tl-item {
+    position: relative; padding: 0 0 56px 48px;
+    display: grid; grid-template-columns: 160px 1fr; gap: 40px;
+  }
+  .tl-item::before {
+    content: ''; position: absolute; left: -5px; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--warm-white); border: 2px solid var(--sand);
+    transition: border-color 0.3s;
+  }
+  .tl-item:hover::before { border-color: var(--terracotta); }
+  .tl-period {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--terracotta); padding-top: 4px; line-height: 1.4;
+  }
+  .tl-content {}
+  .tl-phase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--black);
+    margin-bottom: 10px;
+  }
+  .tl-details { font-size: 14px; color: var(--mid-grey); line-height: 1.8; }
+  .tl-deliverables {
+    margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tl-tag-pill {
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--charcoal); background: var(--light-grey);
+    padding: 4px 12px; border-radius: 0;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--terracotta);
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .cta-text {}
+  .cta-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,240,232,0.6); margin-bottom: 24px; display: block;
+  }
+  .cta-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 60px); font-weight: 300;
+    color: var(--cream); line-height: 1.1;
+  }
+  .cta-actions { display: flex; flex-direction: column; gap: 16px; }
+  .cta-form-note { font-size: 14px; color: rgba(245,240,232,0.7); line-height: 1.7; }
+  .btn-light {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--cream); color: var(--black);
+    padding: 18px 40px; text-decoration: none;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s; border: 1px solid var(--cream);
+    cursor: pointer; width: fit-content; font-family: inherit;
+  }
+  .btn-light:hover {
+    background: transparent; color: var(--cream);
+  }
+  .btn-outline-light {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: transparent; color: var(--cream);
+    padding: 18px 40px; text-decoration: none;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s; border: 1px solid rgba(245,240,232,0.4);
+    cursor: pointer; width: fit-content; font-family: inherit;
+  }
+  .btn-outline-light:hover { border-color: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--cream); letter-spacing: 0.04em;
+  }
+  .footer-logo span { color: var(--terracotta); }
+  .footer-copy { font-size: 12px; color: rgba(245,240,232,0.3); letter-spacing: 0.04em; }
+  .footer-contact { font-size: 13px; color: var(--terracotta); text-decoration: none; }
+  .footer-contact:hover { color: var(--cream); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-label { animation: fadeUp 0.6s ease forwards; }
+  .hero-title { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.7s 0.2s ease both; }
+  .btn-primary { animation: fadeUp 0.7s 0.3s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { min-height: 300px; }
+    .science-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    .steps-section { padding: 80px 24px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .bring-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .outcomes-section { padding: 80px 24px; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .metrics-section { padding: 0 24px 80px; }
+    .metrics-bar { grid-template-columns: 1fr 1fr; padding: 40px 24px; }
+    .metric-item { padding: 20px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .timeline-section { padding: 80px 24px; }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; }
+    .cta-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .steps-header { flex-direction: column; gap: 24px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://www.zelri.co.za" class="nav-logo">Zelri<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#journey">The Journey</a></li>
+    <li><a href="#what-to-bring">What to Bring</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#start">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-label">Client Onboarding Guide</span>
+    <h1 class="hero-title">
+      Your brand,<br>
+      <em>intentionally</em><br>
+      crafted.
+    </h1>
+    <p class="hero-sub">
+      Welcome. This guide walks you through everything you need to know before we begin — what to expect, what to prepare, and how your personal brand will transform your professional life.
+    </p>
+    <a href="#journey" class="btn-primary">
+      Begin the journey
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-quote">
+      <blockquote>
+        "Your brand is the singular thing that makes you memorable before you even speak — and unforgettable long after you do."
+      </blockquote>
+      <cite>— Zelri van der Schyff</cite>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS PERSONAL BRANDING -->
+<section class="science-section">
+  <div>
+    <div class="section-tag">The Science</div>
+  </div>
+  <div class="science-content">
+    <h2 class="science-headline">
+      Personal branding is not<br>
+      vanity — it is <em>strategy</em>.
+    </h2>
+    <p class="science-body">
+      Personal branding is the deliberate process of creating, positioning, and maintaining a clear and consistent impression of who you are — based on your unique combination of expertise, personality, values, and promise. It is how the professional world perceives you when you are not in the room.
+    </p>
+    <p class="science-body">
+      Research consistently confirms what practitioners have long known: a well-executed personal brand directly leads to greater career satisfaction, stronger perceived employability, higher earning potential, and access to opportunities that would otherwise remain closed. It is one of the most powerful career investments a professional can make.
+    </p>
+    <p class="science-body">
+      Zelri brings 15+ years of digital marketing, design, and brand strategy experience — bridging the creative and the analytical — to build something that is authentically, unmistakably <em>you</em>.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-block">
+        <span class="stat-number">70<em>%</em></span>
+        <span class="stat-label">of hiring decisions are influenced by a candidate's online presence and brand consistency</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-number">3<em>×</em></span>
+        <span class="stat-label">more inbound opportunities reported by professionals with a defined personal brand strategy</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-number">92<em>%</em></span>
+        <span class="stat-label">of people trust recommendations from individuals over brands — making your voice your most powerful asset</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS / JOURNEY -->
+<section class="steps-section" id="journey">
+  <div class="steps-header">
+    <span class="steps-tag">02 — Your Journey</span>
+    <h2 class="steps-title">
+      Four phases to a<br>
+      brand that <em>moves</em> people.
+    </h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <span class="step-num">Phase 01</span>
+      <svg class="step-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#c4714a" stroke-width="1"/>
+        <path d="M13 20c0-3.866 3.134-7 7-7s7 3.134 7 7-3.134 7-7 7" stroke="#c4714a" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3" fill="#c4714a" fill-opacity="0.4"/>
+      </svg>
+      <h3 class="step-name">Discovery &amp; Audit</h3>
+      <p class="step-desc">A deep dive into who you are, what you stand for, and where you currently sit in the minds of your audience. We examine your digital footprint, existing materials, and competitive landscape.</p>
+      <span class="step-duration">⟶ Weeks 1–2</span>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Phase 02</span>
+      <svg class="step-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="38" height="38" stroke="#c4714a" stroke-width="1"/>
+        <path d="M10 28L18 16l6 8 4-6 6 10" stroke="#c4714a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3 class="step-name">Strategy &amp; Positioning</h3>
+      <p class="step-desc">We define your brand pillars, unique value proposition, target audience, and messaging framework. This becomes the strategic blueprint that guides every decision going forward.</p>
+      <span class="step-duration">⟶ Weeks 3–4</span>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Phase 03</span>
+      <svg class="step-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 32L20 8l12 24" stroke="#c4714a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 24h16" stroke="#c4714a" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <h3 class="step-name">Visual Identity &amp; Voice</h3>
+      <p class="step-desc">Your brand becomes visible. We craft your aesthetic system — visual language, tone of voice, content pillars, and the narrative that makes you recognisable across every channel.</p>
+      <span class="step-duration">⟶ Weeks 5–7</span>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Phase 04</span>
+      <svg class="step-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 20h24M20 8v24" stroke="#c4714a" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="4" stroke="#c4714a" stroke-width="1"/>
+        <circle cx="20" cy="20" r="12" stroke="#c4714a" stroke-width="1" stroke-dasharray="3 3"/>
+      </svg>
+      <h3 class="step-name">Launch &amp; Momentum</h3>
+      <p class="step-desc">We bring your brand into the world with a rollout plan, content calendar, and activation strategy — ensuring you show up consistently and confidently from day one.</p>
+      <span class="step-duration">⟶ Weeks 8–10</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO BRING -->
+<section class="bring-section" id="what-to-bring">
+  <div class="bring-left">
+    <div class="section-num">03</div>
+    <h2 class="bring-headline">
+      What you'll<br>
+      need to <em>bring</em><br>
+      to the table.
+    </h2>
+    <p class="bring-intro">
+      The more clearly we understand you — your story, your ambitions, your audience — the more powerful your brand becomes. Before our first session, gather what you can from the lists below. Nothing needs to be perfect; raw and honest is better than polished and vague.
+    </p>
+  </div>
+  <div class="bring-right">
+    <div class="bring-category">
+      <div class="bring-cat-label">
+        <span>About You</span>
+        <span>Essential</span>
+      </div>
+      <ul class="bring-items">
+        <li>Your professional bio (current or draft — any version works)</li>
+        <li>A clear description of your role, industry, and expertise</li>
+        <li>3–5 values you hold deeply, both personal and professional</li>
+        <li>Your career highlights and proudest achievements</li>
+        <li>What makes you genuinely different from others in your field</li>
+      </ul>
+    </div>
+
+    <div class="bring-category">
+      <div class="bring-cat-label">
+        <span>Your Goals</span>
+        <span>Essential</span>
+      </div>
+      <ul class="bring-items">
+        <li>Where you want to be in 1, 3, and 5 years professionally</li>
+        <li>The audience or community you want to reach and influence</li>
+        <li>Specific opportunities you are seeking (roles, clients, speaking, media)</li>
+        <li>Industries or sectors you want to be known in</li>
+      </ul>
+    </div>
+
+    <div class="bring-category">
+      <div class="bring-cat-label">
+        <span>Existing Assets</span>
+        <span>If Available</span>
+      </div>
+      <ul class="bring-items">
+        <li>Links to your current social media profiles (LinkedIn, Instagram, etc.)</li>
+        <li>Your website or portfolio (if any)</li>
+        <li>Headshots or professional photos</li>
+        <li>Any past press coverage, articles, or speaking content</li>
+        <li>Previous brand materials, logos, or colour references</li>
+      </ul>
+    </div>
+
+    <div class="bring-category">
+      <div class="bring-cat-label">
+        <span>Inspiration &amp; References</span>
+        <span>Helpful</span>
+      </div>
+      <ul class="bring-items">
+        <li>3–5 brands or personal brands you admire and why</li>
+        <li>Visual references (mood boards, aesthetics, colour palettes)</li>
+        <li>Content you have found resonant or that reflects your tone</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes-section" id="outcomes">
+  <div class="outcomes-intro">
+    <span class="outcomes-tag">04 — What Changes</span>
+    <h2 class="outcomes-headline">
+      How your professional<br>
+      life <em>transforms</em>.
+    </h2>
+    <p class="outcomes-sub">
+      A personal brand is not just about looking good online. It is a strategic shift in how you are perceived, how you attract opportunities, and how you grow — measurably and sustainably.
+    </p>
+  </div>
+
+  <div class="outcomes-grid">
+    <div class="outcome-card">
+      <span class="outcome-icon">◈</span>
+      <h3 class="outcome-title">Magnetic Visibility</h3>
+      <p class="outcome-desc">You become findable, recognisable, and top-of-mind in your field. Decision makers, collaborators, and clients will know who you are — and why you matter — before they ever meet you.</p>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-icon">◉</span>
+      <h3 class="outcome-title">Authority &amp; Credibility</h3>
+      <p class="outcome-desc">A consistent, well-positioned brand signals expertise. You shift from being one of many to the go-to voice in your niche — opening doors to speaking, media, and leadership opportunities.</p>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-icon">◎</span>
+      <h3 class="outcome-title">Inbound Opportunities</h3>
+      <p class="outcome-desc">Instead of chasing roles and clients, the right opportunities begin to find you. Your brand works continuously — even when you are not in the room — attracting aligned partnerships and prospects.</p>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-icon">◇</span>
+      <h3 class="outcome-title">Clarity &amp; Confidence</h3>
+      <p class="outcome-desc">Knowing exactly who you are, who you serve, and how to communicate it removes hesitation. You will show up on every platform with conviction and consistency — no second-guessing.</p>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-icon">○</span>
+      <h3 class="outcome-title">Career Acceleration</h3>
+      <p class="outcome-desc">Research shows personal branding leads to greater career satisfaction through increased perceived employability. Promotions, board positions, and career pivots become more accessible — and faster.</p>
+    </div>
+    <div class="outcome-card">
+      <span class="outcome-icon">◐</span>
+      <h3 class="outcome-title">Network &amp; Social Capital</h3>
+      <p class="outcome-desc">A strong personal brand attracts the right people. Your network expands with quality connections — mentors, collaborators, and champions — who actively invest in your growth and refer you forward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics-section">
+  <div class="metrics-bar">
+    <div class="metric-item">
+      <span class="metric-kpi">KPI 01</span>
+      <div class="metric-what">Brand Visibility Score</div>
+      <div class="metric-how">Profile views, search appearances, content reach, and share-of-voice in your niche — measured monthly across all active channels.</div>
+    </div>
+    <div class="metric-item">
+      <span class="metric-kpi">KPI 02</span>
+      <div class="metric-what">Engagement Quality</div>
+      <div class="metric-how">Meaningful comments, DMs from aligned prospects, and follower growth from target demographics — not vanity metrics, but signal metrics.</div>
+    </div>
+    <div class="metric-item">
+      <span class="metric-kpi">KPI 03</span>
+      <div class="metric-what">Inbound Opportunities</div>
+      <div class="metric-how">Speaking invitations, collaboration requests, media enquiries, and qualified leads tracked from first contact to outcome — every 90 days.</div>
+    </div>
+    <div class="metric-item">
+      <span class="metric-kpi">KPI 04</span>
+      <div class="metric-what">Perception Alignment</div>
+      <div class="metric-how">Quarterly review of how your target audience perceives and describes you — versus how you intend to be perceived. The gap closes over time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="timeline-header">
+    <span class="tl-tag">05 — The Roadmap</span>
+    <h2 class="tl-title">Your first 90 days<br><em>in detail</em>.</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-period">Week 1–2<br>Discovery</div>
+      <div class="tl-content">
+        <h3 class="tl-phase">Welcome Call &amp; Brand Audit</h3>
+        <p class="tl-details">We begin with a 90-minute discovery session — a structured conversation that goes far deeper than a standard brief. We explore your story, your ambitions, your competitive landscape, and your current digital presence. You receive an honest audit of where you stand today and the clearest path forward.</p>
+        <div class="tl-deliverables">
+          <span class="tl-tag-pill">Brand Audit Report</span>
+          <span class="tl-tag-pill">Digital Footprint Analysis</span>
+          <span class="tl-tag-pill">Competitor Map</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-period">Week 3–4<br>Strategy</div>
+      <div class="tl-content">
+        <h3 class="tl-phase">Positioning &amp; Brand Blueprint</h3>
+        <p class="tl-details">Your Brand Blueprint is created: a foundational document defining your positioning statement, target audience personas, brand pillars, key messages, and content themes. This is the strategic spine that everything else builds on.</p>
+        <div class="tl-deliverables">
+          <span class="tl-tag-pill">Brand Blueprint Document</span>
+          <span class="tl-tag-pill">Audience Personas</span>
+          <span class="tl-tag-pill">Messaging Framework</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-period">Week 5–7<br>Creation</div>
+      <div class="tl-content">
+        <h3 class="tl-phase">Visual Identity &amp; Content System</h3>
+        <p class="tl-details">We build the visible layer of your brand: a cohesive visual identity, your signature tone of voice, content pillars and formats, and a complete profile optimisation across priority platforms. Everything is designed to work together — consistently and compellingly.</p>
+        <div class="tl-deliverables">
+          <span class="tl-tag-pill">Visual Identity System</span>
+          <span class="tl-tag-pill">Tone of Voice Guide</span>
+          <span class="tl-tag-pill">Profile Optimisation</span>
+          <span class="tl-tag-pill">Content Pillars</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-period">Week 8–10<br>Launch</div>
+      <div class="tl-content">
+        <h3 class="tl-phase">Activation &amp; First 30 Days Live</h3>
+        <p class="tl-details">Your brand goes live with a planned rollout strategy, a 30-day content calendar, and hands-on support for your first month of consistent visibility. We review, refine, and set the rhythm for long-term growth.</p>
+        <div class="tl-deliverables">
+          <span class="tl-tag-pill">Launch Strategy</span>
+          <span class="tl-tag-pill">30-Day Content Calendar</span>
+          <span class="tl-tag-pill">90-Day KPI Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item" style="padding-bottom: 0;">
+      <div class="tl-period">Month 3+<br>Growth</div>
+      <div class="tl-content">
+        <h3 class="tl-phase">Ongoing Momentum &amp; Evolution</h3>
+        <p class="tl-details">Your brand is a living system. Monthly check-ins track your KPIs, identify new opportunities, and evolve your strategy as your career grows. Zelri remains a strategic partner — not just a one-time project.</p>
+        <div class="tl-deliverables">
+          <span class="tl-tag-pill">Monthly Strategy Sessions</span>
+          <span class="tl-tag-pill">KPI Reporting</span>
+          <span class="tl-tag-pill">Opportunity Reviews</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="start">
+  <div class="cta-text">
+    <span class="cta-label">Ready to begin?</span>
+    <h2 class="cta-headline">
+      Let's build something<br>
+      that lasts.
+    </h2>
+  </div>
+  <div class="cta-actions">
+    <p class="cta-form-note">
+      The first step is a no-obligation 30-minute conversation. Come prepared with a sense of where you are and where you want to go — Zelri will handle the rest.
+    </p>
+    <a href="mailto:hello@zelri.co.za" class="btn-light">
+      Book your discovery call
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <a href="https://www.zelri.co.za" class="btn-outline-light">
+      View Zelri's portfolio →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Zelri<span>.</span></div>
+  <span class="footer-copy">© 2025 Zelri van der Schyff · Digital Marketing &amp; Design · South Africa</span>
+  <a href="mailto:hello@zelri.co.za" class="footer-contact">hello@zelri.co.za</a>
+</footer>
+
+</body>
+</html>
